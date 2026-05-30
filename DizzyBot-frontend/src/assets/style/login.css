@@ -1,0 +1,346 @@
+/* 页面布局 */
+.login-page {
+  display: flex;
+  min-height: 100vh;
+  background: #f7f8fb;
+  align-items: center; /* 添加垂直居中对齐 */
+}
+
+/* 左侧表单区 */
+.login-left {
+  width: 520px;
+  padding: 64px 56px;
+  background: #fff;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  /* 移除之前可能存在的定位样式，让flex布局处理居中 */
+}
+
+/* 右侧视觉区 */
+.login-right {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+  background: radial-gradient(1000px 600px at 70% 40%, rgba(64, 128, 255, 0.18), transparent 60%),
+              radial-gradient(800px 500px at 40% 70%, rgba(31, 201, 172, 0.18), transparent 60%),
+              #f5f7ff;
+  align-self: stretch; /* 确保右侧区域占满整个高度 */
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 40px;
+}
+
+.hero-content {
+  z-index: 3;
+}
+
+.hero-title {
+  font-size: 80px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  color: #1a1f36;
+  text-shadow: 0 6px 24px rgba(0, 0, 0, 0.08);
+  animation: titlePulse 3s ease-in-out infinite;
+}
+
+.hero-subtitle {
+  margin-top: 8px;
+  font-size: 30px;
+  color: #5e6a7d;
+}
+
+/* 医疗图标装饰 */
+.medical-icons {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.medical-icon {
+  position: absolute;
+  width: 40px;
+  height: 40px;
+  color: rgba(64, 128, 255, 0.6);
+  animation: float 6s ease-in-out infinite;
+}
+
+.medical-icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.medical-icon.icon-1 {
+  top: 15%;
+  left: 15%;
+  animation-delay: 0s;
+  color: rgba(31, 201, 172, 0.7);
+}
+
+.medical-icon.icon-2 {
+  top: 20%;
+  right: 20%;
+  animation-delay: 1.5s;
+  color: rgba(64, 128, 255, 0.7);
+}
+
+.medical-icon.icon-3 {
+  bottom: 25%;
+  left: 20%;
+  animation-delay: 3s;
+  color: rgba(31, 201, 172, 0.6);
+}
+
+.medical-icon.icon-4 {
+  bottom: 20%;
+  right: 15%;
+  animation-delay: 4.5s;
+  color: rgba(64, 128, 255, 0.6);
+}
+
+/* 医疗插图 */
+.medical-illustration {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  z-index: 2;
+}
+
+.human-silhouette {
+  width: 120px;
+  height: 180px;
+  animation: breathe 4s ease-in-out infinite;
+}
+
+.human-silhouette svg {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 4px 12px rgba(64, 128, 255, 0.2));
+}
+
+.data-waves {
+  width: 200px;
+  height: 40px;
+  opacity: 0.8;
+}
+
+.data-waves svg {
+  width: 100%;
+  height: 100%;
+}
+
+.wave-1 {
+  animation: waveFlow 3s ease-in-out infinite;
+}
+
+.wave-2 {
+  animation: waveFlow 3s ease-in-out infinite 1s;
+}
+
+.wave-3 {
+  animation: waveFlow 3s ease-in-out infinite 2s;
+}
+
+/* 装饰性粒子 */
+.particles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.particle {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: rgba(64, 128, 255, 0.4);
+  border-radius: 50%;
+  animation: particleFloat 8s linear infinite;
+}
+
+.particle-1 {
+  top: 10%;
+  left: 30%;
+  animation-delay: 0s;
+  background: rgba(31, 201, 172, 0.5);
+}
+
+.particle-2 {
+  top: 30%;
+  right: 25%;
+  animation-delay: 2s;
+  background: rgba(64, 128, 255, 0.4);
+}
+
+.particle-3 {
+  bottom: 40%;
+  left: 25%;
+  animation-delay: 4s;
+  background: rgba(31, 201, 172, 0.3);
+}
+
+.particle-4 {
+  bottom: 20%;
+  right: 30%;
+  animation-delay: 6s;
+  background: rgba(64, 128, 255, 0.5);
+}
+
+.particle-5 {
+  top: 50%;
+  left: 50%;
+  animation-delay: 1s;
+  background: rgba(31, 201, 172, 0.4);
+}
+
+/* 动画效果 */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-20px) rotate(5deg);
+  }
+}
+
+@keyframes breathe {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+@keyframes waveFlow {
+  0% {
+    stroke-dasharray: 0 100;
+    stroke-dashoffset: 0;
+  }
+  50% {
+    stroke-dasharray: 50 50;
+    stroke-dashoffset: -25;
+  }
+  100% {
+    stroke-dasharray: 0 100;
+    stroke-dashoffset: -50;
+  }
+}
+
+@keyframes particleFloat {
+  0% {
+    transform: translateY(0px) translateX(0px);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-100px) translateX(20px);
+    opacity: 0;
+  }
+}
+
+@keyframes titlePulse {
+  0%, 100% {
+    text-shadow: 0 6px 24px rgba(0, 0, 0, 0.08);
+  }
+  50% {
+    text-shadow: 0 6px 24px rgba(64, 128, 255, 0.15);
+  }
+}
+
+/* 语言切换放在底部中间 */
+.locale-switcher {
+  position: absolute;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+/* 标题 */
+.brand-header .brand-title {
+  font-size: 28px;
+  color: #1a1f36;
+  font-weight: 600;
+}
+.brand-header .brand-title .brand-strong {
+  color: #165dff;
+}
+.brand-header .brand-subtitle {
+  margin-top: 8px;
+  color: #5e6a7d;
+  font-size: 14px;
+}
+
+/* 表单 */
+.login-form {
+  margin-top: 8px;
+}
+.form-extras {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 6px 0 4px;
+}
+.login-alt {
+  margin-top: 8px;
+  text-align: center;
+}
+.muted {
+  color: #8a94a6;
+}
+
+/* 社交登录 */
+.social-login {
+  margin-top: 18px;
+}
+.social-login .divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #8a94a6;
+  font-size: 12px;
+  margin-bottom: 12px;
+}
+.social-login .divider::before,
+.social-login .divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: #e7ebf3;
+}
+.social-actions {
+  display: flex;
+  gap: 12px;
+}
+
+/* 响应式 */
+@media (max-width: 960px) {
+  .login-page {
+    flex-direction: column;
+    align-items: stretch; /* 在移动端取消居中，让内容正常排列 */
+  }
+  .login-left {
+    width: 100%;
+    box-shadow: none;
+  }
+  .login-right {
+    min-height: 40vh;
+  }
+}

@@ -1,0 +1,1219 @@
+/* 主容器 - 允许正常滚动 */
+.home-container {
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Live2D包装器 - 固定在右下角 */
+.live2d-wrapper {
+  position: fixed;
+  bottom: 0;
+  right: 0;
+  z-index: 999; /* 确保在最顶层 */
+  pointer-events: none; /* 允许点击穿透 */
+}
+
+/* Live2D内部元素恢复点击事件 */
+.live2d-wrapper > * {
+  pointer-events: auto;
+}
+
+/* 标题栏样式 */
+.title-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 70px;
+  background: #ffffff;
+  border-bottom: 1px solid #e7ebf3;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  z-index: 998; /* 低于Live2D */
+  display: flex;
+  align-items: center;
+  padding: 0 32px;
+  gap: 20px;
+}
+
+.main-title {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.title-highlight {
+  color: #165dff;
+  font-weight: 700;
+  transition: color 0.3s ease;
+}
+
+.title-highlight:hover {
+  color: #0052d9;
+}
+
+.title-text {
+  color: #1a1f36;
+  font-weight: 600;
+}
+
+/* 标题栏按钮组 */
+.header-buttons {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+  justify-content: center;
+}
+
+.header-btn {
+  min-width: 100px;
+  font-weight: 500;
+}
+
+.header-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(22, 93, 255, 0.15);
+}
+
+/* AI聊天面板 */
+.chat-panel {
+  position: fixed;
+  top: 70px;
+  left: -400px;
+  width: 400px;
+  height: calc(100vh - 70px);
+  background: #ffffff;
+  border-right: 1px solid #e7ebf3;
+  box-shadow: 2px 0 8px rgba(0, 0, 0, 0.1);
+  transition: left 0.3s ease;
+  z-index: 997; /* 低于Live2D */
+  display: flex;
+  flex-direction: column;
+}
+
+.chat-panel.visible {
+  left: 0;
+}
+
+.chat-header {
+  padding: 16px 20px;
+  border-bottom: 1px solid #e7ebf3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #f8f9fa;
+}
+
+.chat-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  color: #1a1f36;
+}
+
+.chat-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.messages-container {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* 欢迎消息 */
+.welcome-message {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 20px;
+  background: #f0f7ff;
+  border: 1px solid #d4edff;
+}
+
+.welcome-avatar {
+  width: 40px;
+  height: 40px;
+  background: #165dff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+.welcome-text h4 {
+  margin: 0 0 8px 0;
+  font-size: 16px;
+  color: #1a1f36;
+}
+
+.welcome-text p {
+  margin: 0;
+  font-size: 14px;
+  color: #5e6a7d;
+  line-height: 1.5;
+}
+
+/* 消息项 */
+.message-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.message-item.user-message {
+  flex-direction: row-reverse;
+}
+
+.message-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  overflow: hidden;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.message-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ai-message .message-avatar {
+  background: #165dff;
+  color: white;
+  font-size: 16px;
+}
+
+.message-content {
+  max-width: 280px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.user-message .message-content {
+  align-items: flex-end;
+}
+
+.message-text {
+  padding: 12px 16px;
+  font-size: 14px;
+  line-height: 1.5;
+  word-wrap: break-word;
+}
+
+.user-message .message-text {
+  background: #165dff;
+  color: white;
+}
+
+.ai-message .message-text {
+  background: #f3f4f6;
+  color: #1a1f36;
+}
+
+.message-text.loading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-style: italic;
+  color: #5e6a7d;
+}
+
+.message-time {
+  font-size: 12px;
+  color: #8a8e99;
+}
+
+.user-message .message-time {
+  text-align: right;
+}
+
+/* 输入区域 */
+.chat-input {
+  padding: 16px 20px;
+  border-top: 1px solid #e7ebf3;
+  display: flex;
+  gap: 12px;
+  align-items: flex-end;
+  background: #ffffff;
+}
+
+.chat-input .t-textarea {
+  flex: 1;
+}
+
+/* 用户头像容器 */
+.user-avatar-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.user-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  overflow: hidden;
+  cursor: pointer;
+  border: 2px solid #e7ebf3;
+  transition: border-color 0.3s ease;
+}
+
+.user-avatar:hover {
+  border-color: #165dff;
+}
+
+.user-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* 下拉菜单 */
+.user-dropdown {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  width: 280px;
+  background: #ffffff;
+  border: 1px solid #e7ebf3;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-10px);
+  transition: all 0.3s ease;
+  z-index: 1000;
+  margin-top: 8px;
+}
+
+.user-dropdown.show {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+/* 用户信息区域 */
+.user-info-section {
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.user-avatar-large {
+  width: 50px;
+  height: 50px;
+  overflow: hidden;
+  border: 2px solid #e7ebf3;
+}
+
+.user-avatar-large img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.user-details {
+  flex: 1;
+}
+
+.user-name {
+  font-size: 16px;
+  font-weight: 600;
+  color: #1a1f36;
+  margin-bottom: 4px;
+}
+
+.user-phone {
+  font-size: 14px;
+  color: #5e6a7d;
+}
+
+/* 分割线 */
+.menu-divider {
+  height: 1px;
+  background: #e7ebf3;
+  margin: 0 20px;
+}
+
+/* 菜单项 */
+.menu-items {
+  padding: 12px 0;
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 20px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  font-size: 14px;
+  color: #1a1f36;
+}
+
+.menu-item:hover {
+  background-color: #f3f4f6;
+}
+
+.menu-item.logout {
+  color: #e34d59;
+}
+
+.menu-item.logout:hover {
+  background-color: #fef2f2;
+}
+
+/* 主要内容区域 */
+.main-content {
+  margin-top: 70px; /* 为固定标题栏留出空间 */
+  min-height: calc(100vh - 70px);
+  background: rgba(248, 249, 250, 0.85);
+  backdrop-filter: blur(5px);
+  transition: margin-left 0.3s ease;
+  z-index: 5;
+  pointer-events: auto;
+  padding: 0;
+}
+
+.main-content.chat-open {
+  margin-left: 400px;
+}
+
+/* 欢迎横幅 */
+.welcome-banner {
+  background: linear-gradient(135deg, #165dff 0%, #0052d9 100%);
+  color: white;
+  padding: 60px 32px;
+  text-align: center;
+}
+
+.banner-content {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.banner-title {
+  font-size: 36px;
+  font-weight: 700;
+  margin: 0 0 16px 0;
+  line-height: 1.2;
+}
+
+.banner-subtitle {
+  font-size: 18px;
+  margin: 0;
+  opacity: 0.9;
+  line-height: 1.5;
+}
+
+/* 统计数据区域 */
+.stats-section {
+  background: white;
+  padding: 40px 32px;
+  border-bottom: 1px solid #e7ebf3;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 32px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.stat-item {
+  text-align: center;
+  padding: 24px;
+  background: #f8f9fa;
+  border: 1px solid #e7ebf3;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.stat-item:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.stat-number {
+  font-size: 32px;
+  font-weight: 700;
+  color: #165dff;
+  margin-bottom: 8px;
+}
+
+.stat-label {
+  font-size: 14px;
+  color: #5e6a7d;
+  font-weight: 500;
+}
+
+/* 知识库区域 */
+.knowledge-section {
+  background: white;
+  padding: 40px 32px;
+}
+
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 24px;
+  font-weight: 600;
+  color: #1a1f36;
+  margin: 0 0 32px 0;
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.knowledge-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 24px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.knowledge-card {
+  background: white;
+  border: 1px solid #e7ebf3;
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.knowledge-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 20px 24px;
+  background: #f8f9fa;
+  border-bottom: 1px solid #e7ebf3;
+}
+
+.card-header h4 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: #1a1f36;
+}
+
+.card-icon {
+  font-size: 20px;
+}
+
+.card-icon.symptoms {
+  color: #e34d59;
+}
+
+.card-icon.causes {
+  color: #f2994a;
+}
+
+.card-icon.treatment {
+  color: #27ae60;
+}
+
+.card-icon.prevention {
+  color: #165dff;
+}
+
+.card-content {
+  padding: 0;
+}
+
+.info-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.info-item {
+  padding: 16px 24px;
+  border-bottom: 1px solid #f3f4f6;
+  transition: background-color 0.2s ease;
+}
+
+.info-item:last-child {
+  border-bottom: none;
+}
+
+.info-item:hover {
+  background-color: #f8f9fa;
+}
+
+.info-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: #1a1f36;
+  margin-bottom: 4px;
+}
+
+.info-description {
+  font-size: 13px;
+  color: #5e6a7d;
+  line-height: 1.4;
+}
+
+/* 紧急情况提醒 */
+.emergency-section {
+  background: white;
+  padding: 40px 32px;
+  border-top: 1px solid #e7ebf3;
+}
+
+.emergency-section .t-alert {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.emergency-content {
+  margin-top: 12px;
+}
+
+.emergency-list {
+  margin: 12px 0;
+  padding-left: 20px;
+}
+
+.emergency-list li {
+  margin-bottom: 8px;
+  color: #1a1f36;
+}
+
+.emergency-note {
+  margin-top: 16px;
+  font-size: 14px;
+  color: #5e6a7d;
+  font-style: italic;
+}
+
+/* 专家团队 */
+.experts-section {
+  background: #f8f9fa;
+  padding: 40px 32px;
+}
+
+.experts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.expert-card {
+  background: white;
+  border: 1px solid #e7ebf3;
+  padding: 24px;
+  text-align: center;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.expert-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.expert-avatar {
+  width: 80px;
+  height: 80px;
+  margin: 0 auto 16px auto;
+  overflow: hidden;
+  border: 3px solid #e7ebf3;
+}
+
+.expert-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.expert-name {
+  font-size: 18px;
+  font-weight: 600;
+  color: #1a1f36;
+  margin: 0 0 8px 0;
+}
+
+.expert-title {
+  font-size: 14px;
+  color: #165dff;
+  font-weight: 500;
+  margin: 0 0 4px 0;
+}
+
+.expert-hospital {
+  font-size: 14px;
+  color: #5e6a7d;
+  margin: 0 0 16px 0;
+}
+
+.expert-specialties {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+  .title-header {
+    padding: 0 16px;
+    height: 60px;
+  }
+  
+  .main-title {
+    font-size: 20px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+  }
+  
+  .header-buttons {
+    gap: 8px;
+    flex: none;
+  }
+  
+  .header-btn {
+    min-width: 80px;
+    font-size: 12px;
+  }
+  
+  .user-avatar {
+    width: 36px;
+    height: 36px;
+  }
+  
+  .user-dropdown {
+    width: 260px;
+  }
+  
+  .Live2D {
+    padding-top: 60px;
+  }
+  
+  /* 移动端聊天面板 */
+  .chat-panel {
+    top: 60px;
+    left: -100%;
+    width: 100%;
+    height: calc(100vh - 60px);
+  }
+  
+  .chat-panel.visible {
+    left: 0;
+  }
+  
+  .message-content {
+    max-width: calc(100vw - 120px);
+  }
+  
+  .chat-input {
+    padding: 12px 16px;
+  }
+  
+  /* 移动端主要内容区域 */
+  .main-content {
+    margin-top: 60px;
+  }
+  
+  .main-content.chat-open {
+    margin-left: 0;
+  }
+  
+  .welcome-banner {
+    padding: 40px 16px;
+  }
+  
+  .banner-title {
+    font-size: 28px;
+  }
+  
+  .banner-subtitle {
+    font-size: 16px;
+  }
+  
+  .stats-section {
+    padding: 32px 16px;
+  }
+  
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+  
+  .stat-item {
+    padding: 16px;
+  }
+  
+  .stat-number {
+    font-size: 24px;
+  }
+  
+  .knowledge-section {
+    padding: 32px 16px;
+  }
+  
+  .section-title {
+    font-size: 20px;
+    margin-bottom: 24px;
+  }
+  
+  .knowledge-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  
+  .card-header {
+    padding: 16px 20px;
+  }
+  
+  .info-item {
+    padding: 12px 20px;
+  }
+  
+  .emergency-section {
+    padding: 32px 16px;
+  }
+  
+  .experts-section {
+    padding: 32px 16px;
+  }
+  
+  .experts-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  
+  .expert-card {
+    padding: 20px;
+  }
+  
+  .expert-avatar {
+    width: 60px;
+    height: 60px;
+  }
+}
+
+@media (max-width: 480px) {
+  .main-title {
+    font-size: 18px;
+  }
+  
+  .header-buttons {
+    gap: 6px;
+  }
+  
+  .header-btn {
+    min-width: 70px;
+    font-size: 11px;
+    padding: 4px 8px;
+  }
+  
+  .user-avatar {
+    width: 32px;
+    height: 32px;
+  }
+  
+  .user-dropdown {
+    width: 240px;
+    right: -20px;
+  }
+  
+  .chat-header {
+    padding: 12px 16px;
+  }
+  
+  .chat-title {
+    font-size: 14px;
+  }
+  
+  .messages-container {
+    padding: 12px;
+    gap: 12px;
+  }
+  
+  .message-avatar {
+    width: 32px;
+    height: 32px;
+  }
+  
+  .message-content {
+    max-width: calc(100vw - 100px);
+  }
+  
+  .welcome-message {
+    padding: 16px;
+  }
+  
+  .welcome-avatar {
+    width: 36px;
+    height: 36px;
+    font-size: 16px;
+  }
+  
+  /* 小屏幕主要内容区域 */
+  .welcome-banner {
+    padding: 32px 12px;
+  }
+  
+  .banner-title {
+    font-size: 24px;
+  }
+  
+  .banner-subtitle {
+    font-size: 14px;
+  }
+  
+  .stats-section {
+    padding: 24px 12px;
+  }
+  
+  .stats-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  
+  .stat-item {
+    padding: 12px;
+  }
+  
+  .stat-number {
+    font-size: 20px;
+  }
+  
+  .stat-label {
+    font-size: 12px;
+  }
+  
+  .knowledge-section {
+    padding: 24px 12px;
+  }
+  
+  .section-title {
+    font-size: 18px;
+    margin-bottom: 20px;
+  }
+  
+  .knowledge-grid {
+    gap: 12px;
+  }
+  
+  .card-header {
+    padding: 12px 16px;
+  }
+  
+  .card-header h4 {
+    font-size: 14px;
+  }
+  
+  .info-item {
+    padding: 10px 16px;
+  }
+  
+  .emergency-section {
+    padding: 24px 12px;
+  }
+  
+  .experts-section {
+    padding: 24px 12px;
+  }
+  
+  .expert-card {
+    padding: 16px;
+  }
+  
+  .expert-avatar {
+    width: 50px;
+    height: 50px;
+  }
+  
+  .expert-name {
+    font-size: 16px;
+  }
+  
+  .expert-title {
+    font-size: 12px;
+  }
+  
+  .expert-hospital {
+    font-size: 12px;
+  }
+}
+
+/* 诊断历史样式 */
+.recent-diagnoses {
+  margin-top: 24px;
+  padding: 20px;
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid #e7ebf3;
+}
+
+.recent-title {
+  margin: 0 0 16px 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: #1a1f36;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.diagnosis-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.diagnosis-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  background: #f8f9fa;
+  border: 1px solid #e9ecef;
+  transition: all 0.3s ease;
+}
+
+.diagnosis-item:hover {
+  background: #e9ecef;
+  transform: translateX(4px);
+}
+
+.diagnosis-date {
+  font-size: 14px;
+  color: #6c757d;
+  min-width: 80px;
+}
+
+.diagnosis-result {
+  flex: 1;
+  font-size: 14px;
+  color: #1a1f36;
+  margin: 0 16px;
+}
+
+.diagnosis-status {
+  font-size: 12px;
+  padding: 4px 8px;
+  font-weight: 500;
+}
+
+/* 诊断状态样式 */
+.status-recovered {
+  background: #d4edda;
+  color: #155724;
+}
+
+.status-monitoring {
+  background: #fff3cd;
+  color: #856404;
+}
+
+.status-normal {
+  background: #d1ecf1;
+  color: #0c5460;
+}
+
+/* 风险等级样式 */
+.risk-high {
+  color: #dc3545 !important;
+}
+
+.risk-medium {
+  color: #fd7e14 !important;
+}
+
+.risk-low {
+  color: #28a745 !important;
+}
+
+.risk-unknown {
+  color: #6c757d !important;
+}
+
+/* 无诊断记录提示 */
+.no-diagnosis {
+  text-align: center;
+  padding: 40px 20px;
+  color: #6c757d;
+}
+
+.no-diagnosis .t-icon {
+  font-size: 48px;
+  margin-bottom: 16px;
+  opacity: 0.5;
+}
+
+.no-diagnosis p {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+/* 用户信息完善弹窗样式 */
+.complete-info-form {
+  padding: 20px 0;
+}
+
+.complete-info-form .t-form-item {
+  margin-bottom: 20px;
+}
+
+.complete-info-form .t-form-item:last-child {
+  margin-bottom: 0;
+}
+
+.complete-info-form .t-form__label {
+  font-weight: 500;
+  color: #1a1f36;
+}
+
+.complete-info-form .t-input,
+.complete-info-form .t-input-number,
+.complete-info-form .t-textarea {
+  border-radius: 6px;
+  border: 1px solid #e7ebf3;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.complete-info-form .t-input:focus,
+.complete-info-form .t-input-number:focus,
+.complete-info-form .t-textarea:focus {
+  border-color: #165dff;
+  box-shadow: 0 0 0 2px rgba(22, 93, 255, 0.1);
+}
+
+.complete-info-form .t-radio-group {
+  display: flex;
+  gap: 20px;
+}
+
+.complete-info-form .t-radio {
+  font-weight: 500;
+}
+
+.dialog-footer {
+  display: flex;
+  justify-content: center;
+  padding-top: 10px;
+}
+
+.dialog-footer .t-button {
+  min-width: 120px;
+  font-weight: 500;
+  border-radius: 6px;
+}
+
+/* 弹窗标题样式 */
+.t-dialog__header {
+  text-align: center;
+  font-size: 18px;
+  font-weight: 600;
+  color: #1a1f36;
+  border-bottom: 1px solid #e7ebf3;
+  padding-bottom: 16px;
+  margin-bottom: 0;
+}
+
+/* 弹窗内容区域 */
+.t-dialog__body {
+  padding: 0 24px 24px 24px;
+}
+
+/* 表单验证错误样式 */
+.complete-info-form .t-form-item.t-is-error .t-input,
+.complete-info-form .t-form-item.t-is-error .t-input-number,
+.complete-info-form .t-form-item.t-is-error .t-textarea {
+  border-color: #e34d59;
+}
+
+.complete-info-form .t-form-item.t-is-error .t-input:focus,
+.complete-info-form .t-form-item.t-is-error .t-input-number:focus,
+.complete-info-form .t-form-item.t-is-error .t-textarea:focus {
+  box-shadow: 0 0 0 2px rgba(227, 77, 89, 0.1);
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+  .diagnosis-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  
+  .diagnosis-date {
+    min-width: auto;
+  }
+  
+  .diagnosis-result {
+    margin: 0;
+  }
+  
+  .recent-diagnoses {
+    padding: 16px;
+  }
+  
+  /* 移动端弹窗样式调整 */
+  .t-dialog {
+    width: 90% !important;
+    max-width: 400px !important;
+  }
+  
+  .complete-info-form {
+    padding: 16px 0;
+  }
+  
+  .complete-info-form .t-form-item {
+    margin-bottom: 16px;
+  }
+  
+  .t-dialog__body {
+    padding: 0 16px 16px 16px;
+  }
+  
+  .complete-info-form .t-radio-group {
+    gap: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .t-dialog {
+    width: 95% !important;
+    margin: 20px auto !important;
+  }
+  
+  .complete-info-form .t-radio-group {
+    flex-direction: column;
+    gap: 12px;
+  }
+  
+  .dialog-footer .t-button {
+    min-width: 100px;
+  }
+}

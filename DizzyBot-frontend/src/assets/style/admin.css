@@ -1,0 +1,86 @@
+/* 管理端通用样式 */
+.admin-container {
+  min-height: 100vh;
+  background: #f8f9fa;
+}
+
+/* 管理端主题色 */
+:root {
+  --admin-primary: #667eea;
+  --admin-secondary: #764ba2;
+  --admin-success: #27ae60;
+  --admin-warning: #f2994a;
+  --admin-danger: #e34d59;
+  --admin-info: #3498db;
+}
+
+/* 管理端按钮样式 */
+.admin-btn-primary {
+  background: linear-gradient(135deg, var(--admin-primary), var(--admin-secondary));
+  border: none;
+  color: white;
+}
+
+.admin-btn-primary:hover {
+  background: linear-gradient(135deg, #5a6fd8, #6a4190);
+}
+
+/* 管理端卡片样式 */
+.admin-card {
+  background: white;
+  border-radius: 12px;
+  border: 1px solid #e7ebf3;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.admin-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* 管理端表格样式 */
+.admin-table {
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+/* 管理端状态标签 */
+.admin-status-success {
+  background: #f0f9ff;
+  color: var(--admin-success);
+  padding: 4px 12px;
+  border-radius: 16px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.admin-status-warning {
+  background: #fff7e6;
+  color: var(--admin-warning);
+  padding: 4px 12px;
+  border-radius: 16px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.admin-status-danger {
+  background: #fef2f2;
+  color: var(--admin-danger);
+  padding: 4px 12px;
+  border-radius: 16px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+  .admin-container {
+    padding: 16px;
+  }
+  
+  .admin-card {
+    margin-bottom: 16px;
+  }
+}

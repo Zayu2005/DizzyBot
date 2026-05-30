@@ -1,0 +1,512 @@
+/* 挂号页面样式 - 与home页面风格统一 */
+.registration-container {
+  min-height: 100vh;
+  background: rgba(248, 249, 250, 0.85);
+  padding-bottom: 40px;
+}
+
+/* 标题栏 - 与home页面保持一致 */
+.registration-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 70px;
+  background: #ffffff;
+  border-bottom: 1px solid #e7ebf3;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  z-index: 998;
+  display: flex;
+  align-items: center;
+  padding: 0 32px;
+}
+
+.header-content {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.back-button-section {
+  flex-shrink: 0;
+}
+
+.back-btn {
+  color: #5e6a7d;
+  font-weight: 500;
+  padding: 8px 12px;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+}
+
+.back-btn:hover {
+  color: #165dff;
+  background-color: #f0f7ff;
+}
+
+.back-btn .t-icon {
+  margin-right: 4px;
+}
+
+.brand-header {
+  flex: 1;
+}
+
+.page-title {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.title-highlight {
+  color: #165dff;
+  font-weight: 700;
+  transition: color 0.3s ease;
+}
+
+.title-highlight:hover {
+  color: #0052d9;
+}
+
+.title-text {
+  color: #1a1f36;
+  font-weight: 600;
+}
+
+.page-subtitle {
+  margin-top: 4px;
+  color: #5e6a7d;
+  font-size: 14px;
+}
+
+.search-section {
+  flex: 1;
+  max-width: 400px;
+}
+
+.search-section .t-input {
+  width: 100%;
+}
+
+/* 统计信息区域 - 与home页面风格统一 */
+.stats-section {
+  background: white;
+  padding: 40px 32px;
+  border-bottom: 1px solid #e7ebf3;
+  margin-top: 70px;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 32px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.stat-item {
+  text-align: center;
+  padding: 24px;
+  background: #f8f9fa;
+  border-radius: 12px;
+  border: 1px solid #e7ebf3;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.stat-item:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.stat-number {
+  font-size: 32px;
+  font-weight: 700;
+  color: #165dff;
+  margin-bottom: 8px;
+}
+
+.stat-label {
+  font-size: 14px;
+  color: #5e6a7d;
+  font-weight: 500;
+}
+
+/* 医生列表区域 - 与home页面卡片风格统一 */
+.doctors-section {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 32px;
+}
+
+.doctors-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 24px;
+}
+
+/* 医生卡片 - 参考home页面知识卡片样式 */
+.doctor-card {
+  background: white;
+  border: 1px solid #e7ebf3;
+  border-radius: 12px;
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.doctor-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.doctor-card.registered {
+  background: #f0f7ff;
+  border-color: #165dff;
+}
+
+.doctor-card.no-registrations {
+  background: #f8f9fa;
+  opacity: 0.7;
+}
+
+.doctor-card.no-registrations:hover {
+  transform: none;
+  box-shadow: none;
+}
+
+/* 医生信息区域 - 参考home页面卡片头部样式 */
+.doctor-card {
+  padding: 24px;
+  text-align: center;
+}
+
+.doctor-avatar {
+  position: relative;
+  width: 80px;
+  height: 80px;
+  margin: 0 auto 16px auto;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 3px solid #e7ebf3;
+  transition: border-color 0.3s ease;
+}
+
+.doctor-card:hover .doctor-avatar {
+  border-color: #165dff;
+}
+
+.doctor-card.registered .doctor-avatar {
+  border-color: #165dff;
+}
+
+.doctor-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.registered-badge {
+  position: absolute;
+  bottom: 2px;
+  right: 2px;
+  width: 24px;
+  height: 24px;
+  background: #165dff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #ffffff;
+  z-index: 10;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.registered-badge .t-icon {
+  color: #ffffff;
+  font-size: 14px;
+}
+
+.doctor-name {
+  font-size: 18px;
+  font-weight: 600;
+  color: #1a1f36;
+  margin: 0 0 12px 0;
+}
+
+.doctor-details {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.detail-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 14px;
+  color: #5e6a7d;
+}
+
+.detail-item .t-icon {
+  font-size: 16px;
+  color: #8a94a6;
+}
+
+.registration-count {
+  font-weight: 500;
+}
+
+.count-text {
+  color: #5e6a7d;
+}
+
+.count-number {
+  font-weight: 600;
+}
+
+.count-number.count-zero {
+  color: #e34d59;
+}
+
+.count-number.count-low {
+  color: #f2994a;
+}
+
+.count-number.count-medium {
+  color: #165dff;
+}
+
+.count-number.count-high {
+  color: #27ae60;
+}
+
+/* 医生操作区域 */
+.doctor-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: center;
+}
+
+.status-registered,
+.status-unavailable {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  padding: 8px 16px;
+  border-radius: 20px;
+}
+
+.status-registered {
+  background: #e6f4ff;
+  color: #165dff;
+}
+
+.status-registered .t-icon {
+  color: #165dff;
+}
+
+.status-unavailable {
+  background: #fef2f2;
+  color: #e34d59;
+}
+
+.status-unavailable .t-icon {
+  color: #e34d59;
+}
+
+.doctor-actions .t-button {
+  width: 100%;
+  border-radius: 20px;
+  font-weight: 500;
+}
+
+.cancel-btn {
+  margin-top: 4px;
+}
+
+/* 空状态 */
+.empty-state {
+  text-align: center;
+  padding: 80px 20px;
+  color: #8a94a6;
+}
+
+.empty-state .t-icon {
+  font-size: 64px;
+  margin-bottom: 16px;
+  opacity: 0.5;
+}
+
+.empty-state p {
+  margin: 0;
+  font-size: 16px;
+}
+
+/* 加载状态 */
+.loading-state {
+  text-align: center;
+  padding: 80px 20px;
+  color: #8a94a6;
+}
+
+.loading-state p {
+  margin: 16px 0 0 0;
+  font-size: 16px;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+  .registration-header {
+    padding: 16px 20px;
+  }
+  
+  .header-content {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+  }
+  
+  .page-title {
+    font-size: 24px;
+    justify-content: center;
+  }
+  
+  .search-section {
+    max-width: none;
+  }
+  
+  .stats-section {
+    padding: 24px 20px;
+  }
+  
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+  
+  .stat-item {
+    padding: 16px;
+  }
+  
+  .stat-number {
+    font-size: 24px;
+  }
+  
+  .doctors-section {
+    padding: 0 20px;
+  }
+  
+  .doctors-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  
+  .doctor-card {
+    padding: 20px;
+  }
+  
+  .doctor-avatar {
+    width: 70px;
+    height: 70px;
+  }
+  
+  .doctor-name {
+    font-size: 16px;
+  }
+  
+  .detail-item {
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 480px) {
+  .registration-header {
+    padding: 12px 16px;
+  }
+  
+  .page-title {
+    font-size: 20px;
+  }
+  
+  .page-title .t-icon {
+    font-size: 24px;
+  }
+  
+  .stats-section {
+    padding: 20px 16px;
+  }
+  
+  .stats-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  
+  .stat-item {
+    padding: 12px;
+  }
+  
+  .stat-number {
+    font-size: 20px;
+  }
+  
+  .stat-label {
+    font-size: 12px;
+  }
+  
+  .doctors-section {
+    padding: 0 16px;
+  }
+  
+  .doctors-grid {
+    gap: 12px;
+  }
+  
+  .doctor-card {
+    padding: 16px;
+  }
+  
+  .doctor-avatar {
+    width: 60px;
+    height: 60px;
+  }
+  
+  .doctor-name {
+    font-size: 15px;
+  }
+  
+  .detail-item {
+    font-size: 12px;
+  }
+  
+  .doctor-actions .t-button {
+    font-size: 13px;
+    padding: 6px 12px;
+  }
+  
+  .status-registered,
+  .status-unavailable {
+    font-size: 12px;
+    padding: 6px 12px;
+  }
+}
+
+/* 按钮悬停效果 */
+.doctor-actions .t-button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(22, 93, 255, 0.15);
+}
+
+.cancel-btn:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15) !important;
+}

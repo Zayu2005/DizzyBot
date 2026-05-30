@@ -1,0 +1,496 @@
+/* 确保页面不出现滚动条，内容限制在一个屏幕内 */
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  overflow: hidden !important; /* 强制禁止页面滚动 */
+  position: fixed !important; /* 固定页面位置 */
+  width: 100% !important;
+  top: 0 !important;
+  left: 0 !important;
+}
+
+/* 全局禁止滚动 */
+* {
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: none;
+}
+
+/* 禁止选择文本（防止拖拽滚动） */
+body {
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* 容器居中，占满整个屏幕，使用flex布局垂直排列元素 */
+.question-container {
+  width: 100vw !important; /* 视口宽度 */
+  height: 100vh !important; /* 视口高度 */
+  display: flex;
+  flex-direction: column; /* 垂直排列子元素 */
+  justify-content: space-between; /* 分散对齐 */
+  align-items: center; /* 水平居中 */
+  padding: 20px; /* 避免内容贴边 */
+  box-sizing: border-box; /* 包含内边距在总尺寸内 */
+  background: radial-gradient(1200px 800px at 60% 30%, rgba(64, 128, 255, 0.12), transparent 70%),
+              radial-gradient(1000px 600px at 40% 80%, rgba(31, 201, 172, 0.12), transparent 70%),
+              linear-gradient(135deg, #f8faff 0%, #f0f4ff 100%);
+  position: fixed !important; /* 固定定位 */
+  top: 0 !important;
+  left: 0 !important;
+  overflow: hidden !important; /* 强制隐藏溢出 */
+  overscroll-behavior: none !important; /* 禁止过度滚动 */
+  touch-action: none !important; /* 禁止触摸操作 */
+}
+
+/* 医疗背景装饰 */
+.medical-background {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* 浮动装饰圆点 */
+.floating-dots {
+  position: absolute;
+  inset: 0;
+}
+
+.dot {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  animation: dotFloat 6s ease-in-out infinite;
+}
+
+.dot-1 {
+  top: 15%;
+  left: 10%;
+  animation-delay: 0s;
+  background: rgba(31, 201, 172, 0.6);
+}
+
+.dot-2 {
+  top: 20%;
+  right: 15%;
+  animation-delay: 2s;
+  background: rgba(64, 128, 255, 0.6);
+}
+
+.dot-3 {
+  bottom: 25%;
+  left: 12%;
+  animation-delay: 4s;
+  background: rgba(31, 201, 172, 0.5);
+}
+
+/* 装饰粒子 */
+.particles {
+  position: absolute;
+  inset: 0;
+}
+
+.particle {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  background: rgba(64, 128, 255, 0.3);
+  border-radius: 50%;
+  animation: particleDrift 12s linear infinite;
+}
+
+.particle-1 { top: 10%; left: 20%; animation-delay: 0s; background: rgba(31, 201, 172, 0.4); }
+.particle-2 { top: 30%; right: 25%; animation-delay: 1.5s; background: rgba(64, 128, 255, 0.3); }
+.particle-3 { bottom: 40%; left: 15%; animation-delay: 3s; background: rgba(31, 201, 172, 0.3); }
+.particle-4 { bottom: 20%; right: 20%; animation-delay: 4.5s; background: rgba(64, 128, 255, 0.4); }
+.particle-5 { top: 50%; left: 8%; animation-delay: 6s; background: rgba(31, 201, 172, 0.2); }
+.particle-6 { top: 70%; right: 12%; animation-delay: 7.5s; background: rgba(64, 128, 255, 0.3); }
+.particle-7 { top: 25%; left: 50%; animation-delay: 9s; background: rgba(31, 201, 172, 0.3); }
+.particle-8 { bottom: 60%; right: 45%; animation-delay: 10.5s; background: rgba(64, 128, 255, 0.2); }
+
+/* 问诊状态指示器 */
+.consultation-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  max-width: 800px;
+  padding: 0 20px;
+  z-index: 10;
+  margin-bottom: 20px;
+}
+
+/* 状态圆点指示器 */
+.status-dots-header {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.status-dot-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.3s ease;
+}
+
+.dot-indicator {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: rgba(141, 99, 99, 0.3);
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.status-dot-item.active .dot-indicator {
+  transform: scale(1.3);
+  box-shadow: 0 0 20px rgba(255, 255, 255, 0.6);
+}
+
+.status-dot-item.dot-green.active .dot-indicator {
+  background: #1fc5ac;
+  box-shadow: 0 0 20px rgba(31, 197, 172, 0.8);
+}
+
+.status-dot-item.dot-blue.active .dot-indicator {
+  background: #4080ff;
+  box-shadow: 0 0 20px rgba(64, 128, 255, 0.8);
+}
+
+.status-dot-item.dot-orange.active .dot-indicator {
+  background: #ff6b35;
+  box-shadow: 0 0 20px rgba(255, 107, 53, 0.8);
+}
+
+.status-dot-item.active .dot-indicator::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: white;
+  animation: dotPulse 2s ease-in-out infinite;
+}
+
+.dot-label {
+  font-size: 12px;
+  color: rgba(2, 0, 0, 0.7);
+  font-weight: 500;
+  text-align: center;
+  transition: all 0.3s ease;
+}
+
+.status-dot-item.active .dot-label {
+  color: white;
+  font-weight: 600;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+/* TDesign 进度指示器 */
+.progress-indicator {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 150px;
+}
+
+.progress-indicator .t-progress {
+  flex: 1;
+}
+
+.progress-text {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.8);
+  font-weight: 600;
+  white-space: nowrap;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+/* Live2D容器 */
+.live2d-container {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 5;
+}
+
+/* live2d 元素居中显示 */
+.live2d {
+  width: 400px;
+  height: 500px;
+  filter: drop-shadow(0 8px 32px rgba(64, 128, 255, 0.15));
+}
+
+/* 语音波形指示器 */
+.voice-indicator {
+  margin-top: 20px;
+}
+
+.wave-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  height: 40px;
+}
+
+.wave {
+  width: 4px;
+  background: linear-gradient(to top, #4080ff, #1fc5ac);
+  border-radius: 2px;
+  animation: waveAnimation 1.5s ease-in-out infinite;
+}
+
+.wave-1 { animation-delay: 0s; }
+.wave-2 { animation-delay: 0.1s; }
+.wave-3 { animation-delay: 0.2s; }
+.wave-4 { animation-delay: 0.3s; }
+.wave-5 { animation-delay: 0.4s; }
+
+/* 问题内容区域 */
+.question-content {
+  width: 100%;
+  max-width: 700px;
+  text-align: center;
+  padding: 0 20px;
+  box-sizing: border-box;
+  z-index: 10;
+}
+
+.question-display {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.question-number {
+  font-size: 16px;
+  font-weight: 600;
+  color: #4080ff;
+  margin-bottom: 16px;
+  text-shadow: 0 2px 4px rgba(64, 128, 255, 0.2);
+}
+
+.question-text p {
+  font-size: 20px;
+  line-height: 1.6;
+  margin: 0;
+  color: #1a1f36;
+  font-weight: 500;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.loading-text {
+  color: #8a94a6;
+  font-style: italic;
+}
+
+/* 状态圆点指示器 */
+.status-dots {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.status-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.status-dot.active {
+  background: #4080ff;
+  box-shadow: 0 0 20px rgba(64, 128, 255, 0.6);
+  transform: scale(1.2);
+}
+
+.status-dot.active::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: white;
+  animation: dotPulse 2s ease-in-out infinite;
+}
+
+/* TDesign 弹窗自定义样式 */
+.permission-dialog-content {
+  text-align: center;
+  padding: 20px 0;
+}
+
+.permission-icon {
+  font-size: 48px;
+  margin-bottom: 20px;
+  display: block;
+}
+
+.permission-text {
+  margin: 0 0 16px 0;
+  color: #5e6a7d;
+  line-height: 1.6;
+  font-size: 16px;
+  text-align: left;
+}
+
+.permission-text:last-child {
+  margin-bottom: 0;
+}
+
+/* 动画效果 */
+@keyframes dotFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-15px);
+  }
+}
+
+@keyframes dotPulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.3;
+  }
+}
+
+@keyframes particleDrift {
+  0% {
+    transform: translateY(0px) translateX(0px);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-150px) translateX(50px);
+    opacity: 0;
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.1);
+    opacity: 0.8;
+  }
+}
+
+@keyframes listening {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.2);
+  }
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes checkmark {
+  0% {
+    transform: scale(0);
+  }
+  50% {
+    transform: scale(1.2);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes waveAnimation {
+  0%, 100% {
+    height: 8px;
+  }
+  50% {
+    height: 32px;
+  }
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+  .question-container {
+    padding: 16px;
+  }
+  
+  .consultation-header {
+    flex-direction: column;
+    gap: 16px;
+    align-items: center;
+  }
+  
+  .status-dots-header {
+    gap: 24px;
+  }
+  
+  .dot-label {
+    font-size: 11px;
+  }
+  
+  .live2d {
+    width: 320px;
+    height: 400px;
+  }
+  
+  .question-display {
+    margin-bottom: 16px;
+  }
+  
+  .question-text p {
+    font-size: 18px;
+  }
+  
+  .status-dots {
+    margin-top: 16px;
+  }
+}
+
+@media (max-height: 700px) {
+  .live2d {
+    width: 280px;
+    height: 350px;
+  }
+  
+  .question-display {
+    margin-bottom: 12px;
+  }
+  
+  .consultation-header {
+    margin-bottom: 10px;
+  }
+}
